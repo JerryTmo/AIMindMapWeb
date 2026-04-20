@@ -1,0 +1,159 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.layout.AnchorPane?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.StackPane?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.control.ScrollPane?>
+<?import javafx.scene.control.Separator?>
+<?import javafx.scene.control.Tooltip?>
+<?import javafx.scene.control.ProgressIndicator?>
+<?import javafx.scene.shape.Circle?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.layout.Region?>
+
+<AnchorPane prefWidth="1200" prefHeight="800" style="-fx-background-color: #f0f2f5;" xmlns="http://javafx.com/javafx/17" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.example.controller.HomeController">
+    
+    <!-- 主容器：使用 VBox 實現垂直佈局 -->
+    <VBox spacing="0" AnchorPane.topAnchor="0" AnchorPane.leftAnchor="0" AnchorPane.rightAnchor="0" AnchorPane.bottomAnchor="0">
+        
+        <!-- ========== 頂部導航欄 ========== -->
+        <HBox alignment="CENTER_LEFT" spacing="15" style="-fx-background-color: white; -fx-padding: 8 25; -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.05), 10, 0, 0, 5);">
+            
+            <!-- Logo 區域 -->
+            <HBox spacing="8" alignment="CENTER_LEFT">
+                <StackPane prefHeight="40" prefWidth="40" style="-fx-background-color: linear-gradient(from 0% 0% to 100% 100%, #6B73FF 0%, #000DFF 100%); -fx-background-radius: 12;">
+                    <Label text="✨" style="-fx-text-fill: white; -fx-font-size: 22;" />
+                </StackPane>
+                <VBox spacing="0">
+                    <Label text="活著嗎" style="-fx-font-size: 18; -fx-font-weight: bold; -fx-text-fill: #1a1a1a;" />
+                    <Label text="AI思維空間" style="-fx-font-size: 11; -fx-text-fill: #666; -fx-font-weight: normal;" />
+                </VBox>
+            </HBox>
+            
+            <!-- 搜索欄 -->
+            <HBox spacing="5" style="-fx-background-color: #f5f5f5; -fx-background-radius: 25; -fx-padding: 5 15;" HBox.hgrow="NEVER">
+                <Label text="🔍" style="-fx-font-size: 14; -fx-text-fill: #999;" />
+                <TextField fx:id="searchField" promptText="搜索動態、朋友或思維導圖..." style="-fx-background-color: transparent; -fx-border: none; -fx-font-size: 13;" prefWidth="250" />
+            </HBox>
+            
+            <!-- 彈性空間 -->
+            <Region HBox.hgrow="ALWAYS" />
+            
+            <!-- AI 快速生成區 -->
+            <HBox spacing="10" alignment="CENTER_RIGHT" style="-fx-background-color: linear-gradient(from 0% 0% to 100% 100%, #f5f0ff 0%, #e8f0ff 100%); -fx-background-radius: 30; -fx-padding: 5 15;">
+                <TextField fx:id="aiPromptField" promptText="輸入主題，AI一鍵生成思維導圖..." style="-fx-background-color: transparent; -fx-font-size: 13; -fx-pref-width: 250;" />
+                <Button fx:id="aiGenerateBtn" text="✨ 生成" onAction="#handleAIGenerate" style="-fx-background-color: #6B73FF; -fx-text-fill: white; -fx-background-radius: 20; -fx-font-weight: bold; -fx-cursor: hand;" />
+                <Button fx:id="aiUploadBtn" text="📎" onAction="#handleAIUpload" style="-fx-background-color: transparent; -fx-text-fill: #6B73FF; -fx-font-size: 16; -fx-cursor: hand;">
+                    <tooltip><Tooltip text="上傳文檔生成思維導圖" /></tooltip>
+                </Button>
+            </HBox>
+            
+            <!-- 分隔線 -->
+            <Separator orientation="VERTICAL" prefHeight="30" />
+            
+            <!-- 用戶頭像與選單 -->
+            <HBox spacing="12" alignment="CENTER_RIGHT">
+                <StackPane>
+                    <Circle radius="20" style="-fx-fill: linear-gradient(from 0% 0% to 100% 100%, #6B73FF 0%, #000DFF 100%);" />
+                    <Label text="👤" style="-fx-text-fill: white; -fx-font-size: 16;" />
+                </StackPane>
+                <VBox spacing="2">
+                    <Label fx:id="welcomeLabel" text="歡迎回來，" style="-fx-font-size: 12; -fx-text-fill: #666;" />
+                    <Label fx:id="usernameLabel1" text="李明" style="-fx-font-size: 14; -fx-font-weight: bold; -fx-text-fill: #333;" />
+                </VBox>
+                <Button text="登出" style="-fx-background-color: transparent; -fx-text-fill: #999; -fx-font-size: 12; -fx-underline: true; -fx-cursor: hand;" onAction="#handleLogout" />
+            </HBox>
+        </HBox>
+        
+        <!-- ========== 主要內容區域 ========== -->
+        <HBox spacing="15" style="-fx-padding: 20;" VBox.vgrow="ALWAYS">
+            
+            <!-- 左側可滾動側邊欄 - 已添加滾動條隱藏樣式 -->
+            <ScrollPane fitToWidth="true" prefWidth="260"  style="-fx-background-color: transparent; -fx-border: none; -fx-background-insets: 0; -fx-padding: 0;" VBox.vgrow="ALWAYS" hbarPolicy="NEVER" 
+            vbarPolicy="NEVER">
+            <!-- <ScrollPane fitToWidth="true" prefWidth="280" 
+                style="-fx-background-color: transparent; -fx-border: none; 
+                       -fx-background-insets: 0; -fx-padding: 0;
+                       -fx-background: transparent;"
+                hbarPolicy="NEVER" 
+                vbarPolicy="AS_NEEDED"> -->
+                
+                <VBox spacing="10" prefWidth="260" style="-fx-padding: 0 20 20 20;-fx-background-color: white; -fx-background-radius: 16; -fx-padding: 20; -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.03), 10, 0, 0, 5);">
+                    
+                    <!-- 加載進度指示器 -->
+                    <ProgressIndicator fx:id="menuLoadingIndicator" visible="false" prefWidth="40" prefHeight="40" style="-fx-progress-color: #6B73FF;" />
+                    
+                    <!-- 用戶狀態卡片 -->
+                    <VBox spacing="10" style="-fx-background-color: #f8faff; -fx-background-radius: 12; -fx-padding: 15;">
+                        <HBox spacing="12" alignment="CENTER_LEFT">
+                            <Circle radius="25" style="-fx-fill: linear-gradient(from 0% 0% to 100% 100%, #6B73FF 0%, #000DFF 100%);" />
+                            <VBox spacing="2">
+                                <Label fx:id="usernameLabel2" text="李明" style="-fx-font-size: 16; -fx-font-weight: bold; -fx-text-fill: #333;" />
+                                <Label fx:id="membershipLabel" text="✨ 高級會員" style="-fx-font-size: 11; -fx-text-fill: #6B73FF; -fx-background-color: #e8f0ff; -fx-padding: 2 8; -fx-background-radius: 10;" />
+                            </VBox>
+                        </HBox>
+                        <HBox spacing="15" alignment="CENTER">
+                            <VBox alignment="CENTER" spacing="2">
+                                <Label fx:id="mindmapCount" text="0" style="-fx-font-size: 16; -fx-font-weight: bold; -fx-text-fill: #333;" />
+                                <Label text="思維導圖" style="-fx-font-size: 11; -fx-text-fill: #999;" />
+                            </VBox>
+                            <Separator orientation="VERTICAL" prefHeight="20" />
+                            <VBox alignment="CENTER" spacing="2">
+                                <Label fx:id="postCount" text="0" style="-fx-font-size: 16; -fx-font-weight: bold; -fx-text-fill: #333;" />
+                                <Label text="動態" style="-fx-font-size: 11; -fx-text-fill: #999;" />
+                            </VBox>
+                            <Separator orientation="VERTICAL" prefHeight="20" />
+                            <VBox alignment="CENTER" spacing="2">
+                                <Label fx:id="friendCount" text="0" style="-fx-font-size: 16; -fx-font-weight: bold; -fx-text-fill: #333;" />
+                                <Label text="朋友" style="-fx-font-size: 11; -fx-text-fill: #999;" />
+                            </VBox>
+                        </HBox>
+                    </VBox>
+                    
+                    <!-- 主要導航菜單容器（動態菜單將加載到這裡） -->
+                    <VBox fx:id="menuItemsContainer" spacing="2" style="-fx-padding: 0 0 10 0;" />
+                    
+                    <!-- 快捷工具列 -->
+                    <VBox spacing="10" style="-fx-background-color: #f8f9fa; -fx-background-radius: 12; -fx-padding: 15;">
+                        <Label text="⚡ 快捷工具" style="-fx-font-size: 12; -fx-font-weight: bold; -fx-text-fill: #666;" />
+                        <HBox spacing="10" alignment="CENTER">
+                            <Button text="📝 快速筆記" onAction="#handleQuickNote" style="-fx-background-color: white; -fx-text-fill: #666; -fx-background-radius: 8; -fx-padding: 8 15; -fx-cursor: hand;" />
+                            <Button text="🤖 AI助手" onAction="#handleAIAssistant" style="-fx-background-color: #6B73FF; -fx-text-fill: white; -fx-background-radius: 8; -fx-padding: 8 15; -fx-cursor: hand;" />
+                        </HBox>
+                    </VBox>
+                    
+                    <!-- 底部留白 -->
+                    <Region prefHeight="20" />
+                    
+                </VBox>
+            </ScrollPane>
+            
+            <!-- ===== 右側主要內容區域 ===== -->
+            <StackPane fx:id="contentArea" HBox.hgrow="ALWAYS" style="-fx-background-radius: 16;">
+                <!-- 加載進度指示器 -->
+                <ProgressIndicator fx:id="contentLoadingIndicator" visible="false" prefWidth="50" prefHeight="50" style="-fx-progress-color: #6B73FF;" />
+                
+                <!-- 內容佔位符 -->
+                <VBox fx:id="contentPlaceholder" alignment="CENTER" spacing="20" visible="false">
+                    <Label text="✨ 歡迎使用 AI 思維空間" style="-fx-font-size: 24; -fx-font-weight: bold; -fx-text-fill: #333;" />
+                    <Label text="請從左側菜單選擇功能開始使用" style="-fx-font-size: 14; -fx-text-fill: #999;" />
+                </VBox>
+                
+                <!-- 默認加載動態頁面 -->
+                <fx:include fx:id="defaultFeedView" source="dynamic.fxml" />
+            </StackPane>
+        </HBox>
+        
+        <!-- ========== 底部狀態欄 ========== -->
+        <HBox alignment="CENTER_LEFT" spacing="20" style="-fx-background-color: white; -fx-padding: 8 25; -fx-border-color: #eee; -fx-border-width: 1 0 0 0;">
+            <Label fx:id="aiUsageLabel" text="✨ 今日AI生成次數: 0/10" style="-fx-font-size: 12; -fx-text-fill: #666;" />
+            <Label fx:id="onlineFriendsLabel" text="⚡ 在線朋友: 0人" style="-fx-font-size: 12; -fx-text-fill: #666;" />
+            <Region HBox.hgrow="ALWAYS" />
+            <Label text="© 2025 AI空間" style="-fx-font-size: 11; -fx-text-fill: #999;" />
+        </HBox>
+    </VBox>
+</AnchorPane>

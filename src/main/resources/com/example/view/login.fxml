@@ -1,0 +1,158 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.layout.AnchorPane?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.StackPane?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.control.PasswordField?>
+<?import javafx.scene.control.Hyperlink?>
+<?import javafx.scene.control.Separator?>
+<?import javafx.scene.shape.Circle?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.layout.Region?>
+
+<AnchorPane prefWidth="1000" prefHeight="600" style="-fx-background-color: linear-gradient(from 0% 0% to 100% 100%, #667eea 0%, #764ba2 100%);" xmlns="http://javafx.com/javafx/17" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.example.controller.LoginController">
+    
+    <!-- 背景装饰元素 -->
+    <Circle radius="200" fill="rgba(255,255,255,0.05)" layoutX="800" layoutY="-50" />
+    <Circle radius="150" fill="rgba(255,255,255,0.03)" layoutX="-50" layoutY="500" />
+    <Circle radius="100" fill="rgba(255,255,255,0.02)" layoutX="200" layoutY="550" />
+    
+    <!-- 主容器：水平布局，左側品牌展示，右側登錄表單 -->
+    <HBox spacing="0" AnchorPane.topAnchor="0" AnchorPane.leftAnchor="0" AnchorPane.rightAnchor="0" AnchorPane.bottomAnchor="0" style="-fx-background-color: transparent;">
+        
+        <!-- ===== 左側品牌展示區域 ===== -->
+        <VBox spacing="30" alignment="CENTER" HBox.hgrow="ALWAYS" prefWidth="500" style="-fx-background-color: linear-gradient(from 0% 0% to 100% 100%, #5a67d8 0%, #4c51bf 100%); -fx-padding: 60 40;">
+            
+            <!-- Logo 和品牌名稱 -->
+            <VBox spacing="15" alignment="CENTER">
+                <StackPane prefHeight="80" prefWidth="80" style="-fx-background-color: white; -fx-background-radius: 25; -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.2), 20, 0, 0, 10);">
+                    <Label text="✨" style="-fx-font-size: 40; -fx-text-fill: #4c51bf;" />
+                </StackPane>
+                <Label text="活著嗎" style="-fx-font-size: 36; -fx-font-weight: bold; -fx-text-fill: white; -fx-font-family: 'Microsoft YaHei';" />
+                <Label text="AI思維空間" style="-fx-font-size: 18; -fx-text-fill: rgba(255,255,255,0.9); -fx-font-family: 'Microsoft YaHei';" />
+            </VBox>
+            
+            <!-- 特色介紹 -->
+            <VBox spacing="20" alignment="CENTER_LEFT" style="-fx-padding: 20 0;">
+                <HBox spacing="15" alignment="CENTER_LEFT">
+                    <StackPane prefHeight="30" prefWidth="30" style="-fx-background-color: rgba(255,255,255,0.2); -fx-background-radius: 10;">
+                        <Label text="🤖" style="-fx-font-size: 16;" />
+                    </StackPane>
+                    <Label text="AI一鍵生成思維導圖" style="-fx-font-size: 16; -fx-text-fill: white; -fx-font-weight: 500;" />
+                </HBox>
+                <HBox spacing="15" alignment="CENTER_LEFT">
+                    <StackPane prefHeight="30" prefWidth="30" style="-fx-background-color: rgba(255,255,255,0.2); -fx-background-radius: 10;">
+                        <Label text="📊" style="-fx-font-size: 16;" />
+                    </StackPane>
+                    <Label text="多種佈局一鍵切換" style="-fx-font-size: 16; -fx-text-fill: white; -fx-font-weight: 500;" />
+                </HBox>
+                <HBox spacing="15" alignment="CENTER_LEFT">
+                    <StackPane prefHeight="30" prefWidth="30" style="-fx-background-color: rgba(255,255,255,0.2); -fx-background-radius: 10;">
+                        <Label text="🎨" style="-fx-font-size: 16;" />
+                    </StackPane>
+                    <Label text="智能美化即時呈現" style="-fx-font-size: 16; -fx-text-fill: white; -fx-font-weight: 500;" />
+                </HBox>
+                <HBox spacing="15" alignment="CENTER_LEFT">
+                    <StackPane prefHeight="30" prefWidth="30" style="-fx-background-color: rgba(255,255,255,0.2); -fx-background-radius: 10;">
+                        <Label text="💬" style="-fx-font-size: 16;" />
+                    </StackPane>
+                    <Label text="多輪對話優化調整" style="-fx-font-size: 16; -fx-text-fill: white; -fx-font-weight: 500;" />
+                </HBox>
+            </VBox>
+        </VBox>
+        
+        <!-- ===== 右側登錄表單區域 ===== -->
+        <VBox spacing="30" alignment="CENTER" HBox.hgrow="ALWAYS" prefWidth="500" style="-fx-background-color: white; -fx-padding: 60 50;">
+            
+            <!-- 表單標題 -->
+            <VBox spacing="5" alignment="CENTER">
+                <Label text="歡迎回來" style="-fx-font-size: 28; -fx-font-weight: bold; -fx-text-fill: #333;" />
+                <Label text="請登錄你的帳號繼續使用" style="-fx-font-size: 14; -fx-text-fill: #999;" />
+            </VBox>
+            
+            <!-- 登錄表單 -->
+            <VBox spacing="20" prefWidth="320">
+                
+                <!-- 用戶名輸入框 -->
+                <VBox spacing="8">
+                    <Label text="用戶名" style="-fx-font-size: 14; -fx-font-weight: 500; -fx-text-fill: #555;" />
+                    <TextField fx:id="usernameField" promptText="請輸入用戶名或郵箱" style="-fx-background-color: #f5f5f5; -fx-background-radius: 12; -fx-padding: 12 15; -fx-font-size: 14;">
+                        <padding>
+                            <Insets left="15" right="15" top="12" bottom="12" />
+                        </padding>
+                    </TextField>
+                </VBox>
+                
+                <!-- 密碼輸入框 -->
+                <VBox spacing="8">
+                    <Label text="密碼" style="-fx-font-size: 14; -fx-font-weight: 500; -fx-text-fill: #555;" />
+                    <PasswordField fx:id="passwordField" promptText="請輸入密碼" style="-fx-background-color: #f5f5f5; -fx-background-radius: 12; -fx-padding: 12 15; -fx-font-size: 14;">
+                        <padding>
+                            <Insets left="15" right="15" top="12" bottom="12" />
+                        </padding>
+                    </PasswordField>
+                </VBox>
+                
+                <!-- 記住密碼和忘記密碼 -->
+                <HBox alignment="CENTER_LEFT" spacing="10">
+                    <HBox spacing="5" alignment="CENTER">
+                        <StackPane prefHeight="18" prefWidth="18" style="-fx-background-color: #f0f0f0; -fx-background-radius: 4;">
+                            <Label text="✓" style="-fx-text-fill: #6B73FF; -fx-font-size: 12;" />
+                        </StackPane>
+                        <Label text="記住密碼" style="-fx-font-size: 13; -fx-text-fill: #666;" />
+                    </HBox>
+                    <Region HBox.hgrow="ALWAYS" />
+                    <Hyperlink text="忘記密碼？" style="-fx-text-fill: #6B73FF; -fx-font-size: 13; -fx-border: none;" />
+                </HBox>
+                
+                <!-- 錯誤提示 -->
+                <Label fx:id="errorLabel" 
+       text="" 
+       style="-fx-text-fill: #ff4444; -fx-font-size: 12;" 
+       wrapText="true"
+       minHeight="20" 
+       prefHeight="20"/>
+                
+                <!-- 登錄按鈕 -->
+                <Button fx:id="loginButton" text="登 錄" onAction="#handleLogin" style="-fx-background-color: linear-gradient(from 0% 0% to 100% 100%, #6B73FF 0%, #000DFF 100%); -fx-text-fill: white; -fx-font-size: 16; -fx-font-weight: bold; -fx-background-radius: 12; -fx-padding: 15 0; -fx-cursor: hand;" prefWidth="320">
+                    <effect>
+                        <javafx.scene.effect.DropShadow color="rgba(107,115,255,0.3)" radius="10" offsetX="0" offsetY="4" />
+                    </effect>
+                </Button>
+                
+                <!-- 分隔線 -->
+                <HBox spacing="10" alignment="CENTER">
+                    <Separator prefWidth="100" />
+                    <Label text="或使用其他方式登錄" style="-fx-font-size: 12; -fx-text-fill: #999;" />
+                    <Separator prefWidth="100" />
+                </HBox>
+                
+                <!-- 第三方登錄 -->
+                <HBox spacing="20" alignment="CENTER">
+                    <StackPane prefHeight="45" prefWidth="45" style="-fx-background-color: #f5f5f5; -fx-background-radius: 12; -fx-cursor: hand;">
+                        <Label text="📱" style="-fx-font-size: 20;" />
+                    </StackPane>
+                    <StackPane prefHeight="45" prefWidth="45" style="-fx-background-color: #f5f5f5; -fx-background-radius: 12; -fx-cursor: hand;">
+                        <Label text="💬" style="-fx-font-size: 20;" />
+                    </StackPane>
+                    <StackPane prefHeight="45" prefWidth="45" style="-fx-background-color: #f5f5f5; -fx-background-radius: 12; -fx-cursor: hand;">
+                        <Label text="🔑" style="-fx-font-size: 20;" />
+                    </StackPane>
+                </HBox>
+            </VBox>
+            
+            <!-- 註冊提示 -->
+            <HBox spacing="5" alignment="CENTER">
+                <Label text="還沒有帳號？" style="-fx-font-size: 14; -fx-text-fill: #666;" />
+                <Hyperlink text="立即註冊" onAction="#goToRegister" style="-fx-text-fill: #6B73FF; -fx-font-size: 14; -fx-font-weight: bold; -fx-border: none;" />
+            </HBox>
+            
+            <!-- 底部服務條款 -->
+            <Label text="登錄即表示同意《用戶協議》和《隱私政策》" style="-fx-font-size: 11; -fx-text-fill: #999; -fx-padding: 20 0 0 0;" />
+        </VBox>
+    </HBox>
+</AnchorPane>

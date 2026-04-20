@@ -1,0 +1,135 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.AnchorPane?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.control.PasswordField?>
+<?import javafx.scene.control.Hyperlink?>
+<?import javafx.scene.control.CheckBox?>
+<?import javafx.scene.control.Separator?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.shape.Rectangle?>
+<?import javafx.scene.shape.Circle?>
+<?import javafx.scene.layout.StackPane?>
+<?import javafx.scene.Cursor?>
+
+<AnchorPane prefWidth="400" prefHeight="550" style="-fx-background-color: transparent;" xmlns="http://javafx.com/javafx/17" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.example.controller.LoginController">
+    
+    <!-- 主容器 - 白色背景 + 圆角 + 阴影 -->
+    <VBox spacing="0" style="-fx-background-color: white; -fx-background-radius: 20; -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.25), 25, 0, 0, 5);" AnchorPane.topAnchor="0" AnchorPane.leftAnchor="0" AnchorPane.rightAnchor="0" AnchorPane.bottomAnchor="0">
+        
+        <!-- ========== 自定义标题栏 ========== -->
+        <HBox alignment="CENTER_RIGHT" spacing="10" style="-fx-padding: 15 20 5 20; -fx-background-color: white; -fx-background-radius: 20 20 0 0;">
+            <!-- 窗口标题（左） -->
+            <Label text="QQ登录" style="-fx-font-size: 14; -fx-font-weight: bold; -fx-text-fill: #333;" HBox.hgrow="ALWAYS" />
+            
+            <!-- 窗口控制按钮（右） -->
+            <HBox spacing="8" alignment="CENTER">
+                <!-- 最小化按钮 -->
+                <StackPane style="-fx-background-color: #f0f0f0; -fx-background-radius: 12; -fx-padding: 5 8;" fx:id="minimizeBtn" onMouseClicked="#handleMinimize">
+                    <Label text="━" style="-fx-font-size: 14; -fx-text-fill: #666;" />
+                </StackPane>
+
+                 <!-- 最大化/还原按钮（新增） -->
+                <StackPane style="-fx-background-color: #f0f0f0; -fx-background-radius: 12; -fx-padding: 5 8;" fx:id="maximizeBtn" onMouseClicked="#handleMaximize">
+                    <Label fx:id="maximizeIcon" text="□" style="-fx-font-size: 14; -fx-text-fill: #666;" />
+                </StackPane>
+                
+                <!-- 关闭按钮 -->
+                <StackPane style="-fx-background-color: #f0f0f0; -fx-background-radius: 12; -fx-padding: 5 8;" fx:id="closeBtn" onMouseClicked="#handleClose">
+                    <Label text="✕" style="-fx-font-size: 14; -fx-text-fill: #666;" />
+                </StackPane>
+            </HBox>
+        </HBox>
+        
+        <!-- ========== 主要内容区域 ========== -->
+        <VBox alignment="TOP_CENTER" spacing="20" style="-fx-padding: 0 35 25 35;">
+            
+            <!-- Logo 区域 -->
+            <VBox alignment="CENTER" spacing="8">
+                <StackPane prefHeight="70" prefWidth="70" style="-fx-background-color: linear-gradient(to bottom, #4a9eff, #2b7be5); -fx-background-radius: 20; -fx-effect: dropshadow(gaussian, rgba(43,123,229,0.3), 10, 0, 0, 5);">
+                    <Label text="QQ" style="-fx-text-fill: white; -fx-font-size: 24; -fx-font-weight: bold;" />
+                </StackPane>
+                <Label text="欢迎回来" style="-fx-font-size: 18; -fx-font-weight: bold; -fx-text-fill: #333;" />
+                <Label text="输入账号密码登录" style="-fx-font-size: 12; -fx-text-fill: #999;" />
+            </VBox>
+            
+            <!-- 账号输入框 -->
+            <VBox spacing="8">
+                <HBox spacing="10" alignment="CENTER_LEFT" style="-fx-background-color: #f5f7fa; -fx-background-radius: 12; -fx-padding: 5 15; -fx-border-color: transparent; -fx-border-width: 2; -fx-border-radius: 12;" fx:id="usernameBox">
+                    <Label text="👤" style="-fx-font-size: 16; -fx-text-fill: #4a9eff;" />
+                    <TextField fx:id="usernameField" promptText="QQ号/手机号/邮箱" style="-fx-background-color: transparent; -fx-padding: 12 0; -fx-font-size: 14; -fx-border-color: transparent; -fx-focus-color: transparent;" />
+                </HBox>
+            </VBox>
+            
+            <!-- 密码输入框 -->
+            <VBox spacing="8">
+                <HBox spacing="10" alignment="CENTER_LEFT" style="-fx-background-color: #f5f7fa; -fx-background-radius: 12; -fx-padding: 5 15; -fx-border-color: transparent; -fx-border-width: 2; -fx-border-radius: 12;" fx:id="passwordBox">
+                    <Label text="🔒" style="-fx-font-size: 16; -fx-text-fill: #4a9eff;" />
+                    <PasswordField fx:id="passwordField" promptText="密码" style="-fx-background-color: transparent; -fx-padding: 12 0; -fx-font-size: 14; -fx-border-color: transparent; -fx-focus-color: transparent;" />
+                </HBox>
+            </VBox>
+            
+            <!-- 选项栏 -->
+            <HBox alignment="CENTER_LEFT" spacing="15">
+                <CheckBox text="记住密码" style="-fx-font-size: 12; -fx-text-fill: #666;" />
+                <CheckBox text="自动登录" style="-fx-font-size: 12; -fx-text-fill: #666;" />
+                <Region HBox.hgrow="ALWAYS" />
+                <Hyperlink text="找回密码" style="-fx-font-size: 12; -fx-text-fill: #4a9eff; -fx-border-color: transparent;" />
+            </HBox>
+            
+            <!-- 登录按钮 -->
+            <Button fx:id="loginButton" text="登 录" prefWidth="330" prefHeight="45" style="-fx-background-color: #4a9eff; -fx-background-radius: 23; -fx-text-fill: white; -fx-font-size: 16; -fx-font-weight: bold; -fx-cursor: hand; -fx-effect: dropshadow(gaussian, rgba(74,158,255,0.3), 10, 0, 0, 5);" onAction="#handleLogin" />
+            
+            <!-- 注册和扫码 -->
+            <HBox alignment="CENTER" spacing="20">
+                <Hyperlink text="还没有账号？立即注册" style="-fx-font-size: 13; -fx-text-fill: #4a9eff; -fx-border-color: transparent;" fx:id="registerLink" onAction="#handleRegister" />
+                <Label text="|" style="-fx-font-size: 12; -fx-text-fill: #ddd;" />
+                <HBox spacing="5" alignment="CENTER" style="-fx-cursor: hand;">
+                    <Label text="📱" style="-fx-font-size: 14;" />
+                    <Label text="扫码登录" style="-fx-font-size: 13; -fx-text-fill: #666;" />
+                </HBox>
+            </HBox>
+            
+            <!-- 其他登录方式 -->
+            <VBox spacing="15" alignment="CENTER">
+                <HBox alignment="CENTER" spacing="10">
+                    <Separator prefWidth="100" style="-fx-background-color: #eee;" />
+                    <Label text="其他方式" style="-fx-font-size: 12; -fx-text-fill: #ccc;" />
+                    <Separator prefWidth="100" style="-fx-background-color: #eee;" />
+                </HBox>
+                
+                <HBox alignment="CENTER" spacing="30">
+                    <!-- 微信 -->
+                    <VBox alignment="CENTER" spacing="5" style="-fx-cursor: hand;">
+                        <Circle radius="22" style="-fx-fill: #07c160;" />
+                        <Label text="微信" style="-fx-font-size: 11; -fx-text-fill: #666;" />
+                    </VBox>
+                    <!-- 手机 -->
+                    <VBox alignment="CENTER" spacing="5" style="-fx-cursor: hand;">
+                        <Circle radius="22" style="-fx-fill: #4a9eff;" />
+                        <Label text="手机" style="-fx-font-size: 11; -fx-text-fill: #666;" />
+                    </VBox>
+                    <!-- 邮箱 -->
+                    <VBox alignment="CENTER" spacing="5" style="-fx-cursor: hand;">
+                        <Circle radius="22" style="-fx-fill: #ff7f50;" />
+                        <Label text="邮箱" style="-fx-font-size: 11; -fx-text-fill: #666;" />
+                    </VBox>
+                </HBox>
+            </VBox>
+        </VBox>
+        
+        <!-- 底部版本信息 -->
+        <HBox alignment="CENTER" spacing="5" style="-fx-padding: 5 0 20 0;">
+            <Label text="QQ 9.0.0" style="-fx-font-size: 11; -fx-text-fill: #ccc;" />
+            <Label text="·" style="-fx-font-size: 11; -fx-text-fill: #ccc;" />
+            <Label text="多端互通" style="-fx-font-size: 11; -fx-text-fill: #ccc;" />
+            <Label text="·" style="-fx-font-size: 11; -fx-text-fill: #ccc;" />
+            <Label text="隐私保护" style="-fx-font-size: 11; -fx-text-fill: #ccc;" />
+        </HBox>
+    </VBox>
+</AnchorPane>
