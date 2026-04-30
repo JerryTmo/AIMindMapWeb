@@ -33,6 +33,8 @@ import io.swagger.client.model.LoginRequest;
 import io.swagger.client.model.MenuRequest;
 import io.swagger.client.model.RegisterRequest;
 import io.swagger.client.model.ServiceResultInteger;
+import io.swagger.client.model.ServiceResultListGetInitResponse;
+import io.swagger.client.model.ServiceResultListInnerPhoneResponse;
 import io.swagger.client.model.ServiceResultListMenuDTO;
 import io.swagger.client.model.ServiceResultLoginResponse;
 import io.swagger.client.model.ServiceResultString;
@@ -223,7 +225,7 @@ public class DefaultApi {
         Object localVarPostBody = null;
 
         // create path and map variables
-        String localVarPath = "/api/phone/getInit";
+        String localVarPath = "/api/phone/getPhoneInit";
 
         List<Pair> localVarQueryParams = new ArrayList<Pair>();
         List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
@@ -232,6 +234,7 @@ public class DefaultApi {
         Map<String, Object> localVarFormParams = new HashMap<String, Object>();
 
         final String[] localVarAccepts = {
+            "*/*"
         };
         final String localVarAccept = localVarApiClient.selectHeaderAccept(localVarAccepts);
         if (localVarAccept != null) {
@@ -256,8 +259,9 @@ public class DefaultApi {
     }
 
     /**
-     * 獲取當前用戶相冊
+     * 獲取當前用戶相冊詳情
      * 
+     * @return ServiceResultListInnerPhoneResponse
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
      <table summary="Response Details" border="1">
@@ -265,14 +269,15 @@ public class DefaultApi {
         <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
      </table>
      */
-    public void getInit() throws ApiException {
-        getInitWithHttpInfo();
+    public ServiceResultListInnerPhoneResponse getInit() throws ApiException {
+        ApiResponse<ServiceResultListInnerPhoneResponse> localVarResp = getInitWithHttpInfo();
+        return localVarResp.getData();
     }
 
     /**
-     * 獲取當前用戶相冊
+     * 獲取當前用戶相冊詳情
      * 
-     * @return ApiResponse&lt;Void&gt;
+     * @return ApiResponse&lt;ServiceResultListInnerPhoneResponse&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
      <table summary="Response Details" border="1">
@@ -280,13 +285,14 @@ public class DefaultApi {
         <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
      </table>
      */
-    public ApiResponse<Void> getInitWithHttpInfo() throws ApiException {
+    public ApiResponse<ServiceResultListInnerPhoneResponse> getInitWithHttpInfo() throws ApiException {
         okhttp3.Call localVarCall = getInitValidateBeforeCall(null);
-        return localVarApiClient.execute(localVarCall);
+        Type localVarReturnType = new TypeToken<ServiceResultListInnerPhoneResponse>(){}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
     /**
-     * 獲取當前用戶相冊 (asynchronously)
+     * 獲取當前用戶相冊詳情 (asynchronously)
      * 
      * @param _callback The callback to be executed when the API call finishes
      * @return The request call
@@ -297,10 +303,124 @@ public class DefaultApi {
         <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call getInitAsync(final ApiCallback<Void> _callback) throws ApiException {
+    public okhttp3.Call getInitAsync(final ApiCallback<ServiceResultListInnerPhoneResponse> _callback) throws ApiException {
 
         okhttp3.Call localVarCall = getInitValidateBeforeCall(_callback);
-        localVarApiClient.executeAsync(localVarCall, _callback);
+        Type localVarReturnType = new TypeToken<ServiceResultListInnerPhoneResponse>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+        return localVarCall;
+    }
+    /**
+     * Build call for getInit1
+     * @param _callback Callback for upload/download progress
+     * @return Call to execute
+     * @throws ApiException If fail to serialize the request body object
+     * @http.response.details
+     <table summary="Response Details" border="1">
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call getInit1Call(final ApiCallback _callback) throws ApiException {
+        String basePath = null;
+        // Operation Servers
+        String[] localBasePaths = new String[] {  };
+
+        // Determine Base Path to Use
+        if (localCustomBaseUrl != null){
+            basePath = localCustomBaseUrl;
+        } else if ( localBasePaths.length > 0 ) {
+            basePath = localBasePaths[localHostIndex];
+        } else {
+            basePath = null;
+        }
+
+        Object localVarPostBody = null;
+
+        // create path and map variables
+        String localVarPath = "/api/album/getInit";
+
+        List<Pair> localVarQueryParams = new ArrayList<Pair>();
+        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
+        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+        Map<String, String> localVarCookieParams = new HashMap<String, String>();
+        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+
+        final String[] localVarAccepts = {
+            "*/*"
+        };
+        final String localVarAccept = localVarApiClient.selectHeaderAccept(localVarAccepts);
+        if (localVarAccept != null) {
+            localVarHeaderParams.put("Accept", localVarAccept);
+        }
+
+        final String[] localVarContentTypes = {
+        };
+        final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
+        if (localVarContentType != null) {
+            localVarHeaderParams.put("Content-Type", localVarContentType);
+        }
+
+        String[] localVarAuthNames = new String[] { "bearerAuth" };
+        return localVarApiClient.buildCall(basePath, localVarPath, "GET", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
+    }
+
+    @SuppressWarnings("rawtypes")
+    private okhttp3.Call getInit1ValidateBeforeCall(final ApiCallback _callback) throws ApiException {
+        return getInit1Call(_callback);
+
+    }
+
+    /**
+     * 初始化相冊
+     * 
+     * @return ServiceResultListGetInitResponse
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table summary="Response Details" border="1">
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+     </table>
+     */
+    public ServiceResultListGetInitResponse getInit1() throws ApiException {
+        ApiResponse<ServiceResultListGetInitResponse> localVarResp = getInit1WithHttpInfo();
+        return localVarResp.getData();
+    }
+
+    /**
+     * 初始化相冊
+     * 
+     * @return ApiResponse&lt;ServiceResultListGetInitResponse&gt;
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table summary="Response Details" border="1">
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+     </table>
+     */
+    public ApiResponse<ServiceResultListGetInitResponse> getInit1WithHttpInfo() throws ApiException {
+        okhttp3.Call localVarCall = getInit1ValidateBeforeCall(null);
+        Type localVarReturnType = new TypeToken<ServiceResultListGetInitResponse>(){}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    /**
+     * 初始化相冊 (asynchronously)
+     * 
+     * @param _callback The callback to be executed when the API call finishes
+     * @return The request call
+     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+     * @http.response.details
+     <table summary="Response Details" border="1">
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call getInit1Async(final ApiCallback<ServiceResultListGetInitResponse> _callback) throws ApiException {
+
+        okhttp3.Call localVarCall = getInit1ValidateBeforeCall(_callback);
+        Type localVarReturnType = new TypeToken<ServiceResultListGetInitResponse>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
     /**

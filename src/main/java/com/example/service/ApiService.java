@@ -330,4 +330,9 @@ public class ApiService {
         // TODO Auto-generated method stub
         throw new UnsupportedOperationException("Unimplemented method 'callAsync'");
     }
+
+    public void callAsync(Object callable, Object onSuccess) {
+        // TODO Auto-generated method stub
+        throw new UnsupportedOperationException("Unimplemented method 'callAsync'");
+    }
 }

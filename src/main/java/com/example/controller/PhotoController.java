@@ -10,29 +10,29 @@ import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
 import javafx.scene.input.MouseButton;
 import javafx.scene.layout.*;
-import javafx.scene.paint.Color;
 import javafx.scene.shape.Rectangle;
-import javafx.scene.text.Text;
 import javafx.stage.FileChooser;
 import lombok.extern.slf4j.Slf4j;
 
-import com.example.App;
-import com.example.exception.ApiServiceException;
-import com.example.menu.AppPage;
+import com.example.model.Photo;
+import com.example.model.PhotoAlbum;
 import com.example.service.ApiService;
 import com.example.util.DialogManager;
-import com.example.util.UserSession;
 
 import io.swagger.client.ApiException;
 import io.swagger.client.api.DefaultApi;
+import io.swagger.client.model.GetInitResponse;
+import io.swagger.client.model.InnerPhoneResponse;
 import io.swagger.client.model.ServiceResultInteger;
-import io.swagger.client.model.ServiceResultLoginResponse;
+import io.swagger.client.model.ServiceResultListGetInitResponse;
+import io.swagger.client.model.ServiceResultListInnerPhoneResponse;
 
 import java.io.File;
 import java.net.URL;
 import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;
 import java.util.*;
+import java.util.stream.Collectors;
 
 @Slf4j
 public class PhotoController implements Initializable {
@@ -175,51 +175,76 @@ public class PhotoController implements Initializable {
     private void loadSampleData() {
         showLoading(true);
 
-        Task<Void> loadTask = new Task<>() {
-            @Override
-            protected Void call() {
-                // 模拟加载数据
-                try {
-                    Thread.sleep(500);
-                } catch (InterruptedException e) {
-                    Thread.currentThread().interrupt();
-                }
+        // Task<Void> loadTask = new Task<>() {
+        // @Override
+        // protected Void call() {
+        ApiService.getInstance().callAsync(this::getInitData, this::getLoadData);
+        // // 模拟加载数据
+        // try {
+        // Thread.sleep(500);
+        // } catch (InterruptedException e) {
+        // Thread.currentThread().interrupt();
+        // }
 
-                // 创建示例相册
-                PhotoAlbum travelAlbum = new PhotoAlbum("旅行记忆", "✈️", 12);
-                PhotoAlbum familyAlbum = new PhotoAlbum("家庭时光", "👨‍👩‍👧", 8);
-                PhotoAlbum workAlbum = new PhotoAlbum("工作记录", "💼", 5);
-                PhotoAlbum foodAlbum = new PhotoAlbum("美食分享", "🍜", 15);
+        // // 创建示例相册
+        // PhotoAlbum travelAlbum = new PhotoAlbum("旅行记忆", "✈️", 12);
+        // PhotoAlbum familyAlbum = new PhotoAlbum("家庭时光", "👨‍👩‍👧", 8);
+        // PhotoAlbum workAlbum = new PhotoAlbum("工作记录", "💼", 5);
+        // PhotoAlbum foodAlbum = new PhotoAlbum("美食分享", "🍜", 15);
 
-                albums.addAll(Arrays.asList(travelAlbum, familyAlbum, workAlbum, foodAlbum));
+        // albums.addAll(Arrays.asList(travelAlbum, familyAlbum, workAlbum, foodAlbum));
 
-                // 创建示例照片
-                for (int i = 1; i <= 20; i++) {
-                    Photo photo = new Photo(
-                            "sample_photo_" + i,
-                            "照片 " + i,
-                            LocalDateTime.now().minusDays(i),
-                            i % 4 + 1,
-                            i * 1024 * 1024L);
-                    allPhotos.add(photo);
-                }
+        // // 创建示例照片
+        // for (int i = 1; i <= 20; i++) {
+        // Photo photo = new Photo(
+        // "sample_photo_" + i,
+        // "照片 " + i,
+        // LocalDateTime.now().minusDays(i),
+        // i % 4 + 1,
+        // i * 1024 * 1024L);
+        // allPhotos.add(photo);
+        // }
 
-                return null;
-            }
-        };
+        // return null;
+        // }
+        // };
 
-        loadTask.setOnSucceeded(e -> {
-            updateStatistics();
-            refreshAlbumView();
-            showLoading(false);
-        });
+        // loadTask.setOnSucceeded(e -> {
+        // updateStatistics();
+        // refreshAlbumView();
+        // showLoading(false);
+        // });
 
-        loadTask.setOnFailed(e -> {
-            showLoading(false);
-            dialogManager.showError(500, "加载失败");
-        });
+        // loadTask.setOnFailed(e -> {
+        // showLoading(false);
+        // dialogManager.showError(500, "加载失败");
+        // });
 
-        new Thread(loadTask).start();
+        // new Thread(loadTask).start();
+    }
+
+    private ServiceResultListGetInitResponse getInitData() throws ApiException {
+        DefaultApi api = ApiService.getInstance().getApi(DefaultApi.class);
+        return api.getInit1();
+    }
+
+    private void getLoadData(ServiceResultListGetInitResponse dto) {
+        if (dto == null || dto.getData() == null) {
+            return;
+        }
+        // 清空數據避免重複
+        albums.clear();
+        List<GetInitResponse> getInitResponse = dto.getData();
+        for (GetInitResponse item : getInitResponse) {
+            PhotoAlbum photoAlbum = new PhotoAlbum(item.getName(), item.getCoverImageUrl(), item.getPhotoCount());
+            albums.add(photoAlbum);
+        }
+        if (albums.isEmpty()) {
+            dialogManager.showInfo("暂无数据");
+        }
+        updateStatistics();
+        refreshAlbumView();
+        showLoading(false);
     }
 
     /**
@@ -261,17 +286,61 @@ public class PhotoController implements Initializable {
         card.setPrefHeight(200);
         card.setCursor(javafx.scene.Cursor.HAND);
 
-        // 相册封面区域
+        // 相册封面区域 - 修改为显示网络图片
         StackPane coverArea = new StackPane();
         coverArea.setPrefHeight(140);
-        coverArea.setStyle(
-                "-fx-background-color: linear-gradient(135deg, #667eea 0%, #764ba2 100%); -fx-background-radius: 16 16 0 0;");
+        coverArea.setStyle("-fx-background-radius: 16 16 0 0;");
 
-        Label iconLabel = new Label(album.getIcon());
-        iconLabel.setStyle("-fx-font-size: 48;");
-        coverArea.getChildren().add(iconLabel);
+        // 判断是否有封面图片URL
+        if (album.getIcon() != null && !album.getIcon().isEmpty()) {
+            // 使用网络图片作为封面
+            ImageView coverImageView = new ImageView();
+            coverImageView.setFitWidth(220);
+            coverImageView.setFitHeight(140);
+            coverImageView.setPreserveRatio(false);
 
-        // 信息区域
+            // 异步加载图片
+            Image image = new Image(album.getIcon(), true);
+            coverImageView.setImage(image);
+
+            // 加载失败时显示图标
+            image.errorProperty().addListener((obs, oldErr, newErr) -> {
+                if (newErr != null) {
+                    Platform.runLater(() -> {
+                        coverArea.getChildren().clear();
+                        Label iconLabel = new Label(album.getIcon());
+                        iconLabel.setStyle("-fx-font-size: 48;");
+                        coverArea.setStyle(
+                                "-fx-background-color: linear-gradient(135deg, #667eea 0%, #764ba2 100%); " +
+                                        "-fx-background-radius: 16 16 0 0;");
+                        coverArea.getChildren().add(iconLabel);
+                    });
+                }
+            });
+
+            // 图片加载成功时应用圆角裁剪
+            image.progressProperty().addListener((obs, oldProgress, newProgress) -> {
+                if (newProgress.doubleValue() >= 1.0) {
+                    // 设置圆角裁剪
+                    Rectangle clip = new Rectangle(220, 140);
+                    clip.setArcWidth(16);
+                    clip.setArcHeight(16);
+                    coverImageView.setClip(clip);
+                }
+            });
+
+            coverArea.getChildren().add(coverImageView);
+        } else {
+            // 没有封面图时使用原来的渐变色+图标
+            coverArea.setStyle(
+                    "-fx-background-color: linear-gradient(135deg, #667eea 0%, #764ba2 100%); " +
+                            "-fx-background-radius: 16 16 0 0;");
+            Label iconLabel = new Label(album.getIcon());
+            iconLabel.setStyle("-fx-font-size: 48;");
+            coverArea.getChildren().add(iconLabel);
+        }
+
+        // 信息区域（保持不变）
         VBox infoArea = new VBox(5);
         infoArea.setStyle("-fx-padding: 12; -fx-alignment: CENTER;");
 
@@ -370,6 +439,9 @@ public class PhotoController implements Initializable {
 
         List<Photo> result = new ArrayList<>(allPhotos);
 
+        // 獲取網格相冊列表
+        ApiService.getInstance().callAsync(this::getPhotoApi, this::handlePhotoSuccess);
+
         // 过滤
         if (!searchText.isEmpty()) {
             result.removeIf(photo -> !photo.getName().toLowerCase().contains(searchText));
@@ -394,6 +466,34 @@ public class PhotoController implements Initializable {
         }
 
         return result;
+    }
+
+    private ServiceResultListInnerPhoneResponse getPhotoApi() throws ApiException {
+        DefaultApi api = ApiService.getInstance().getApi(DefaultApi.class);
+        return api.getInit();
+    }
+
+    private void handlePhotoSuccess(ServiceResultListInnerPhoneResponse dto) {
+        if (dto == null || dto.getData() == null) {
+            return;
+        }
+
+        List<Photo> convertedPhotos = dto.getData().stream()
+                .filter(Objects::nonNull)
+                .map(this::convertToPhoto)
+                .collect(Collectors.toList());
+
+        allPhotos.addAll(convertedPhotos);
+    }
+
+    private Photo convertToPhoto(InnerPhoneResponse item) {
+        Photo photo = new Photo();
+        photo.setId(item.getId());
+        photo.setAlbumId(item.getAlbumId());
+        photo.setName(item.getTitle());
+        photo.setUploadTime(item.getCreatedAt());
+        photo.setSize(20);
+        return photo;
     }
 
     /**
@@ -508,73 +608,5 @@ public class PhotoController implements Initializable {
             albumScrollPane.setVisible(!show && isAlbumView);
             gridScrollPane.setVisible(!show && !isAlbumView);
         });
-    }
-
-    // ==================== 内部数据类 ====================
-
-    /**
-     * 相册类
-     */
-    public static class PhotoAlbum {
-        private String name;
-        private String icon;
-        private int photoCount;
-
-        public PhotoAlbum(String name, String icon, int photoCount) {
-            this.name = name;
-            this.icon = icon;
-            this.photoCount = photoCount;
-        }
-
-        public String getName() {
-            return name;
-        }
-
-        public String getIcon() {
-            return icon;
-        }
-
-        public int getPhotoCount() {
-            return photoCount;
-        }
-    }
-
-    /**
-     * 照片类
-     */
-    public static class Photo {
-        private String id;
-        private String name;
-        private LocalDateTime uploadTime;
-        private int albumId;
-        private long size;
-
-        public Photo(String id, String name, LocalDateTime uploadTime, int albumId, long size) {
-            this.id = id;
-            this.name = name;
-            this.uploadTime = uploadTime;
-            this.albumId = albumId;
-            this.size = size;
-        }
-
-        public String getId() {
-            return id;
-        }
-
-        public String getName() {
-            return name;
-        }
-
-        public LocalDateTime getUploadTime() {
-            return uploadTime;
-        }
-
-        public int getAlbumId() {
-            return albumId;
-        }
-
-        public long getSize() {
-            return size;
-        }
     }
 }

@@ -93,13 +93,17 @@ public class JSON {
         gsonBuilder.registerTypeAdapter(OffsetDateTime.class, offsetDateTimeTypeAdapter);
         gsonBuilder.registerTypeAdapter(LocalDate.class, localDateTypeAdapter);
         gsonBuilder.registerTypeAdapter(byte[].class, byteArrayAdapter);
+        gsonBuilder.registerTypeAdapterFactory(new io.swagger.client.model.GetInitResponse.CustomTypeAdapterFactory());
         gsonBuilder.registerTypeAdapterFactory(new io.swagger.client.model.InnerAlbumRequest.CustomTypeAdapterFactory());
+        gsonBuilder.registerTypeAdapterFactory(new io.swagger.client.model.InnerPhoneResponse.CustomTypeAdapterFactory());
         gsonBuilder.registerTypeAdapterFactory(new io.swagger.client.model.LoginRequest.CustomTypeAdapterFactory());
         gsonBuilder.registerTypeAdapterFactory(new io.swagger.client.model.LoginResponse.CustomTypeAdapterFactory());
         gsonBuilder.registerTypeAdapterFactory(new io.swagger.client.model.MenuDTO.CustomTypeAdapterFactory());
         gsonBuilder.registerTypeAdapterFactory(new io.swagger.client.model.MenuRequest.CustomTypeAdapterFactory());
         gsonBuilder.registerTypeAdapterFactory(new io.swagger.client.model.RegisterRequest.CustomTypeAdapterFactory());
         gsonBuilder.registerTypeAdapterFactory(new io.swagger.client.model.ServiceResultInteger.CustomTypeAdapterFactory());
+        gsonBuilder.registerTypeAdapterFactory(new io.swagger.client.model.ServiceResultListGetInitResponse.CustomTypeAdapterFactory());
+        gsonBuilder.registerTypeAdapterFactory(new io.swagger.client.model.ServiceResultListInnerPhoneResponse.CustomTypeAdapterFactory());
         gsonBuilder.registerTypeAdapterFactory(new io.swagger.client.model.ServiceResultListMenuDTO.CustomTypeAdapterFactory());
         gsonBuilder.registerTypeAdapterFactory(new io.swagger.client.model.ServiceResultLoginResponse.CustomTypeAdapterFactory());
         gsonBuilder.registerTypeAdapterFactory(new io.swagger.client.model.ServiceResultString.CustomTypeAdapterFactory());

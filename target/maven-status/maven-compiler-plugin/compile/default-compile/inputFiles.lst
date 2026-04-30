@@ -14,6 +14,8 @@ E:\xaingmu\test\javafx-demo\src\main\java\com\example\factory\MenuItemFactory.ja
 E:\xaingmu\test\javafx-demo\src\main\java\com\example\Launcher.java
 E:\xaingmu\test\javafx-demo\src\main\java\com\example\menu\AppPage.java
 E:\xaingmu\test\javafx-demo\src\main\java\com\example\menu\ResultCode.java
+E:\xaingmu\test\javafx-demo\src\main\java\com\example\model\Photo.java
+E:\xaingmu\test\javafx-demo\src\main\java\com\example\model\PhotoAlbum.java
 E:\xaingmu\test\javafx-demo\src\main\java\com\example\service\ApiService.java
 E:\xaingmu\test\javafx-demo\src\main\java\com\example\util\DialogManager.java
 E:\xaingmu\test\javafx-demo\src\main\java\com\example\util\IconUtil.java
@@ -31,13 +33,17 @@ E:\xaingmu\test\javafx-demo\src\main\java\io\swagger\client\Configuration.java
 E:\xaingmu\test\javafx-demo\src\main\java\io\swagger\client\GzipRequestInterceptor.java
 E:\xaingmu\test\javafx-demo\src\main\java\io\swagger\client\JSON.java
 E:\xaingmu\test\javafx-demo\src\main\java\io\swagger\client\model\AbstractOpenApiSchema.java
+E:\xaingmu\test\javafx-demo\src\main\java\io\swagger\client\model\GetInitResponse.java
 E:\xaingmu\test\javafx-demo\src\main\java\io\swagger\client\model\InnerAlbumRequest.java
+E:\xaingmu\test\javafx-demo\src\main\java\io\swagger\client\model\InnerPhoneResponse.java
 E:\xaingmu\test\javafx-demo\src\main\java\io\swagger\client\model\LoginRequest.java
 E:\xaingmu\test\javafx-demo\src\main\java\io\swagger\client\model\LoginResponse.java
 E:\xaingmu\test\javafx-demo\src\main\java\io\swagger\client\model\MenuDTO.java
 E:\xaingmu\test\javafx-demo\src\main\java\io\swagger\client\model\MenuRequest.java
 E:\xaingmu\test\javafx-demo\src\main\java\io\swagger\client\model\RegisterRequest.java
 E:\xaingmu\test\javafx-demo\src\main\java\io\swagger\client\model\ServiceResultInteger.java
+E:\xaingmu\test\javafx-demo\src\main\java\io\swagger\client\model\ServiceResultListGetInitResponse.java
+E:\xaingmu\test\javafx-demo\src\main\java\io\swagger\client\model\ServiceResultListInnerPhoneResponse.java
 E:\xaingmu\test\javafx-demo\src\main\java\io\swagger\client\model\ServiceResultListMenuDTO.java
 E:\xaingmu\test\javafx-demo\src\main\java\io\swagger\client\model\ServiceResultLoginResponse.java
 E:\xaingmu\test\javafx-demo\src\main\java\io\swagger\client\model\ServiceResultString.java
