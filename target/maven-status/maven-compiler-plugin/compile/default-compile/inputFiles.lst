@@ -5,9 +5,11 @@ E:\xaingmu\test\javafx-demo\src\main\java\com\example\cache\PageCache.java
 E:\xaingmu\test\javafx-demo\src\main\java\com\example\config\ApiClientConfig.java
 E:\xaingmu\test\javafx-demo\src\main\java\com\example\controller\FeedController.java
 E:\xaingmu\test\javafx-demo\src\main\java\com\example\controller\HomeController.java
+E:\xaingmu\test\javafx-demo\src\main\java\com\example\controller\LogController.java
 E:\xaingmu\test\javafx-demo\src\main\java\com\example\controller\LoginController.java
-E:\xaingmu\test\javafx-demo\src\main\java\com\example\controller\MindmapController.java
+E:\xaingmu\test\javafx-demo\src\main\java\com\example\controller\MindMapViewerController.java
 E:\xaingmu\test\javafx-demo\src\main\java\com\example\controller\PhotoController.java
+E:\xaingmu\test\javafx-demo\src\main\java\com\example\controller\QuickGenerateController.java
 E:\xaingmu\test\javafx-demo\src\main\java\com\example\exception\ApiServiceException.java
 E:\xaingmu\test\javafx-demo\src\main\java\com\example\factory\ContentLoaderFactory.java
 E:\xaingmu\test\javafx-demo\src\main\java\com\example\factory\MenuItemFactory.java

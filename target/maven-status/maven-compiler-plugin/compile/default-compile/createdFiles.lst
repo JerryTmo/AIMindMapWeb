@@ -4,6 +4,7 @@ io\swagger\client\model\RegisterRequest$CustomTypeAdapterFactory.class
 io\swagger\client\model\UpdateCodeRequest$CustomTypeAdapterFactory.class
 com\example\config\ApiClientConfig.class
 io\swagger\client\model\MenuDTO$CustomTypeAdapterFactory$1.class
+com\example\controller\MindMapViewerController.class
 com\example\util\DialogManager.class
 io\swagger\client\model\ServiceResultString.class
 com\example\service\ApiService$LoadingCallback.class
@@ -37,7 +38,6 @@ com\example\service\ApiService$1.class
 io\swagger\client\model\MenuRequest$CustomTypeAdapterFactory$1.class
 io\swagger\client\model\UpdateAlbumRequest$CustomTypeAdapterFactory$1.class
 com\example\App.class
-com\example\controller\MindmapController$MindMapModel.class
 io\swagger\client\JSON$SqlDateTypeAdapter.class
 io\swagger\client\model\ServiceResultLoginResponse$CustomTypeAdapterFactory$1.class
 io\swagger\client\api\DefaultApi$14.class
@@ -63,7 +63,6 @@ io\swagger\client\model\ServiceResultListInnerPhoneResponse.class
 io\swagger\client\api\DefaultApi$6.class
 io\swagger\client\ProgressResponseBody$1.class
 io\swagger\client\api\DefaultApi$13.class
-com\example\controller\PhotoController$Photo.class
 io\swagger\client\ProgressResponseBody.class
 com\example\factory\ContentLoaderFactory.class
 com\example\ai\AIService.class
@@ -76,7 +75,7 @@ io\swagger\client\model\RegisterRequest$CustomTypeAdapterFactory$1.class
 com\example\model\PhotoAlbum.class
 io\swagger\client\model\GetInitResponse.class
 io\swagger\client\ServerConfiguration.class
-com\example\controller\MindmapController$MindMapNode.class
+com\example\controller\QuickGenerateController.class
 io\swagger\client\Configuration.class
 io\swagger\client\model\UpdateAlbumRequest$CustomTypeAdapterFactory.class
 io\swagger\client\ApiClient$3.class
@@ -99,6 +98,7 @@ io\swagger\client\ApiClient$2.class
 io\swagger\client\model\MenuRequest.class
 com\example\service\ApiService$ApiErrorCallback.class
 io\swagger\client\api\DefaultApi$8.class
+com\example\controller\MindNode.class
 io\swagger\client\model\AbstractOpenApiSchema.class
 com\example\controller\HomeController$1.class
 io\swagger\client\model\ServiceResultListGetInitResponse.class
@@ -109,6 +109,7 @@ io\swagger\client\model\ServiceResultLoginResponse.class
 io\swagger\client\GzipRequestInterceptor$2.class
 io\swagger\client\api\DefaultApi$17.class
 io\swagger\client\model\GetInitResponse$CustomTypeAdapterFactory$1.class
+com\example\controller\MindMapData.class
 io\swagger\client\ApiClient$1.class
 io\swagger\client\model\InnerPhoneResponse.class
 io\swagger\client\model\ServiceResultListGetInitResponse$CustomTypeAdapterFactory.class
@@ -126,8 +127,8 @@ io\swagger\client\GzipRequestInterceptor$1.class
 com\example\controller\HomeController$2.class
 io\swagger\client\ApiResponse.class
 io\swagger\client\ApiClient.class
+com\example\controller\LogController.class
 io\swagger\client\api\DefaultApi$3.class
 io\swagger\client\ProgressRequestBody.class
 io\swagger\client\api\DefaultApi$10.class
 io\swagger\client\model\ServiceResultString$CustomTypeAdapterFactory.class
-com\example\controller\MindmapController.class

@@ -12,6 +12,7 @@ import javafx.scene.input.MouseButton;
 import javafx.scene.layout.*;
 import javafx.scene.shape.Rectangle;
 import javafx.stage.FileChooser;
+import javafx.util.converter.LocalDateStringConverter;
 import lombok.extern.slf4j.Slf4j;
 
 import com.example.model.Photo;
@@ -30,6 +31,7 @@ import io.swagger.client.model.ServiceResultListInnerPhoneResponse;
 import java.io.File;
 import java.net.URL;
 import java.time.LocalDateTime;
+import java.time.OffsetDateTime;
 import java.time.format.DateTimeFormatter;
 import java.util.*;
 import java.util.stream.Collectors;
@@ -174,53 +176,8 @@ public class PhotoController implements Initializable {
      */
     private void loadSampleData() {
         showLoading(true);
-
-        // Task<Void> loadTask = new Task<>() {
-        // @Override
-        // protected Void call() {
         ApiService.getInstance().callAsync(this::getInitData, this::getLoadData);
-        // // 模拟加载数据
-        // try {
-        // Thread.sleep(500);
-        // } catch (InterruptedException e) {
-        // Thread.currentThread().interrupt();
-        // }
-
-        // // 创建示例相册
-        // PhotoAlbum travelAlbum = new PhotoAlbum("旅行记忆", "✈️", 12);
-        // PhotoAlbum familyAlbum = new PhotoAlbum("家庭时光", "👨‍👩‍👧", 8);
-        // PhotoAlbum workAlbum = new PhotoAlbum("工作记录", "💼", 5);
-        // PhotoAlbum foodAlbum = new PhotoAlbum("美食分享", "🍜", 15);
-
-        // albums.addAll(Arrays.asList(travelAlbum, familyAlbum, workAlbum, foodAlbum));
-
-        // // 创建示例照片
-        // for (int i = 1; i <= 20; i++) {
-        // Photo photo = new Photo(
-        // "sample_photo_" + i,
-        // "照片 " + i,
-        // LocalDateTime.now().minusDays(i),
-        // i % 4 + 1,
-        // i * 1024 * 1024L);
-        // allPhotos.add(photo);
-        // }
-
-        // return null;
-        // }
-        // };
-
-        // loadTask.setOnSucceeded(e -> {
-        // updateStatistics();
-        // refreshAlbumView();
-        // showLoading(false);
-        // });
-
-        // loadTask.setOnFailed(e -> {
-        // showLoading(false);
-        // dialogManager.showError(500, "加载失败");
-        // });
-
-        // new Thread(loadTask).start();
+        ApiService.getInstance().callAsync(this::getPhotoApi, this::handlePhotoSuccess);
     }
 
     private ServiceResultListGetInitResponse getInitData() throws ApiException {
@@ -371,7 +328,6 @@ public class PhotoController implements Initializable {
         photoContainer.getChildren().clear();
 
         List<Photo> filteredPhotos = filterAndSortPhotos();
-
         if (filteredPhotos.isEmpty()) {
             showEmptyState(true);
             return;
@@ -401,9 +357,51 @@ public class PhotoController implements Initializable {
         imageArea.setPrefHeight(160);
         imageArea.setStyle("-fx-background-color: #f5f5f5; -fx-background-radius: 12 12 0 0;");
 
-        Label placeholderLabel = new Label("🖼️");
-        placeholderLabel.setStyle("-fx-font-size: 48; -fx-opacity: 0.5;");
-        imageArea.getChildren().add(placeholderLabel);
+        // 尝试加载真实图片
+        ImageView imageView = null;
+        if (photo.getUrl() != null && !photo.getUrl().isEmpty()) {
+            try {
+                // 创建ImageView用于显示照片
+                imageView = new ImageView();
+                imageView.setFitWidth(180);
+                imageView.setFitHeight(160);
+                imageView.setPreserveRatio(true);
+
+                // 异步加载图片
+                Image image = new Image(photo.getUrl(), true);
+                imageView.setImage(image);
+
+                // 设置圆角裁剪
+                Rectangle clip = new Rectangle(180, 160);
+                clip.setArcWidth(12);
+                clip.setArcHeight(12);
+                imageView.setClip(clip);
+
+                // 图片加载失败时显示占位符
+                image.errorProperty().addListener((obs, oldErr, newErr) -> {
+                    if (newErr != null) {
+                        Platform.runLater(() -> {
+                            imageArea.getChildren().clear();
+                            Label placeholderLabel = new Label("🖼️");
+                            placeholderLabel.setStyle("-fx-font-size: 48; -fx-opacity: 0.5;");
+                            imageArea.getChildren().add(placeholderLabel);
+                        });
+                    }
+                });
+
+                imageArea.getChildren().add(imageView);
+            } catch (Exception e) {
+                // 加载失败，使用占位符
+                Label placeholderLabel = new Label("🖼️");
+                placeholderLabel.setStyle("-fx-font-size: 48; -fx-opacity: 0.5;");
+                imageArea.getChildren().add(placeholderLabel);
+            }
+        } else {
+            // 没有URL，使用占位符
+            Label placeholderLabel = new Label("🖼️");
+            placeholderLabel.setStyle("-fx-font-size: 48; -fx-opacity: 0.5;");
+            imageArea.getChildren().add(placeholderLabel);
+        }
 
         // 信息区域
         VBox infoArea = new VBox(4);
@@ -437,16 +435,13 @@ public class PhotoController implements Initializable {
         String searchText = searchField.getText().toLowerCase();
         String sortType = sortComboBox.getValue();
 
-        List<Photo> result = new ArrayList<>(allPhotos);
-
         // 獲取網格相冊列表
-        ApiService.getInstance().callAsync(this::getPhotoApi, this::handlePhotoSuccess);
 
+        List<Photo> result = new ArrayList<>(allPhotos);
         // 过滤
         if (!searchText.isEmpty()) {
             result.removeIf(photo -> !photo.getName().toLowerCase().contains(searchText));
         }
-
         // 排序
         if (sortType != null) {
             switch (sortType) {
@@ -464,7 +459,6 @@ public class PhotoController implements Initializable {
                     break;
             }
         }
-
         return result;
     }
 
@@ -475,15 +469,22 @@ public class PhotoController implements Initializable {
 
     private void handlePhotoSuccess(ServiceResultListInnerPhoneResponse dto) {
         if (dto == null || dto.getData() == null) {
+            showLoading(false);
             return;
         }
-
         List<Photo> convertedPhotos = dto.getData().stream()
                 .filter(Objects::nonNull)
                 .map(this::convertToPhoto)
                 .collect(Collectors.toList());
 
+        allPhotos.clear(); // 清空旧数据
         allPhotos.addAll(convertedPhotos);
+
+        Platform.runLater(() -> {
+            updateStatistics();
+            refreshGridView(); // 刷新视图
+            showLoading(false);
+        });
     }
 
     private Photo convertToPhoto(InnerPhoneResponse item) {
@@ -491,8 +492,9 @@ public class PhotoController implements Initializable {
         photo.setId(item.getId());
         photo.setAlbumId(item.getAlbumId());
         photo.setName(item.getTitle());
-        photo.setUploadTime(item.getCreatedAt());
+        photo.setUploadTime(LocalDateTime.of(2026, 4, 17, 14, 43, 45, 679610000)); // 写死的时间
         photo.setSize(20);
+        photo.setUrl(item.getUrl());
         return photo;
     }
 

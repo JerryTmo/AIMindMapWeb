@@ -15,6 +15,7 @@ public class Photo {
     private String name;
     private LocalDateTime uploadTime;
     private String albumId;
+    private String url;
     private long size;
 
     // public Photo(String id, String name, LocalDateTime uploadTime, int albumId,

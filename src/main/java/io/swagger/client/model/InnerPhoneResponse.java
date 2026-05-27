@@ -19,7 +19,6 @@ import com.google.gson.annotations.SerializedName;
 import com.google.gson.stream.JsonReader;
 import com.google.gson.stream.JsonWriter;
 import java.io.IOException;
-import java.time.LocalDateTime;
 import java.time.OffsetDateTime;
 import java.util.Arrays;
 
@@ -49,7 +48,7 @@ import io.swagger.client.JSON;
 /**
  * 返回數據
  */
-@jakarta.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-04-29T15:02:58.891038300+08:00[Asia/Taipei]", comments = "Generator version: 7.8.0")
+@jakarta.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-05-07T15:03:46.631816300+08:00[Asia/Taipei]", comments = "Generator version: 7.8.0")
 public class InnerPhoneResponse {
   public static final String SERIALIZED_NAME_ID = "id";
   @SerializedName(SERIALIZED_NAME_ID)
@@ -73,7 +72,7 @@ public class InnerPhoneResponse {
 
   public static final String SERIALIZED_NAME_CREATED_AT = "createdAt";
   @SerializedName(SERIALIZED_NAME_CREATED_AT)
-  private LocalDateTime createdAt;
+  private String createdAt;
 
   public InnerPhoneResponse() {
   }
@@ -173,7 +172,7 @@ public class InnerPhoneResponse {
     this.thumbnailUrl = thumbnailUrl;
   }
 
-  public InnerPhoneResponse createdAt(LocalDateTime createdAt) {
+  public InnerPhoneResponse createdAt(String createdAt) {
     this.createdAt = createdAt;
     return this;
   }
@@ -184,11 +183,11 @@ public class InnerPhoneResponse {
    * @return createdAt
    */
   @jakarta.annotation.Nullable
-  public LocalDateTime getCreatedAt() {
+  public String getCreatedAt() {
     return createdAt;
   }
 
-  public void setCreatedAt(LocalDateTime createdAt) {
+  public void setCreatedAt(String createdAt) {
     this.createdAt = createdAt;
   }
 
